@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Выживи в универе — о проекте</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">Выживи в универе</div>
+      <nav class="nav">
+        <a href="#about">О проекте</a>
+        <a href="#tech">Технологии</a>
+        <a href="#team">Команда</a>
+        <a href="#stages">Этапы</a>
+        <a href="#files">Разделы</a>
+        <a href="/login.html" id="loginLink">Войти</a>
+        <a href="/admin.html" id="adminLink" style="display:none">Панель управления</a>
+        <a href="#" id="logoutBtn" style="display:none">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 id="projectName">Загрузка…</h1>
+      <p id="projectPurpose"></p>
+      <a href="#stages" class="btn">Смотреть этапы</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2>О проекте</h2>
+      <p id="aboutText" style="margin-bottom: 30px;"></p>
+      <div class="slider-container" id="gallerySlider" style="display:none;"></div>
+    </div>
+  </section>
+
+  <section id="tech" class="section alt">
+    <div class="container">
+      <h2>Используемые технологии</h2>
+      <ul id="techList" class="tech-list"></ul>
+    </div>
+  </section>
+
+  <section id="team" class="section">
+    <div class="container">
+      <h2>Команда разработчиков</h2>
+      <div id="teamList" class="cards"></div>
+    </div>
+  </section>
+
+  <section id="stages" class="section alt">
+    <div class="container">
+      <h2>Этапы разработки</h2>
+      <div id="stagesList" class="stages"></div>
+    </div>
+  </section>
+
+  <section id="files" class="section">
+    <div class="container">
+      <h2>Материалы проекта</h2>
+      <div id="sectionsList" style="margin-top: 20px;"></div>
+    </div>
+  </section>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
+
+
+

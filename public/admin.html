@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель управления — Выживи в универе</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">Панель управления</div>
+      <nav class="nav">
+        <a href="/">На сайт</a>
+        <a href="/analytics.html" id="analyticsLink" style="display:none">Аналитика</a>
+        <a href="#" id="logoutBtn">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Панель управления</h1>
+
+    <div class="tabs" id="adminTabs">
+      <button class="tab" data-tab="users" id="tabBtnUsers" style="display:none">Пользователи</button>
+      <button class="tab" data-tab="developers" id="tabBtnDevs" style="display:none">Команда</button>
+      <button class="tab" data-tab="stages" id="tabBtnStages">Этапы</button>
+      <button class="tab active" data-tab="sections" id="tabBtnSections">Разделы</button>
+      <button class="tab" data-tab="gallery" id="tabBtnGallery" style="display:none">Галерея</button>
+    </div>
+
+    <section class="tab-content" id="tab-users" style="display:none">
+      <div class="table-wrap">
+        <table id="usersTable">
+          <thead>
+            <tr><th>ID</th><th>Логин</th><th>Роль</th><th>Создан</th><th>Действия</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-developers" style="display:none">
+      <form id="devForm" class="inline-form">
+        <input id="devLastName" placeholder="Фамилия" required>
+        <input id="devFirstName" placeholder="Имя" required>
+        <input id="devGroup" placeholder="Группа" required>
+        <input id="devRole" placeholder="Роль в команде" required>
+        <button class="btn" type="submit">Добавить</button>
+      </form>
+      <div id="devList"></div>
+    </section>
+
+    <section class="tab-content" id="tab-stages" style="display:none">
+      <div id="stagesAdmin"></div>
+    </section>
+
+    <section class="tab-content" id="tab-sections">
+      <div id="sectionsContainer"></div>
+    </section>
+
+    <section class="tab-content" id="tab-gallery" style="display:none">
+      <form id="galleryForm" class="inline-form">
+        <input type="text" id="galleryCaption" placeholder="Подпись к картинке" required>
+        <input type="file" id="galleryInput" accept="image/*" required>
+        <button class="btn" type="submit">Загрузить</button>
+      </form>
+      <div id="galleryList" style="display:flex; gap:16px; flex-wrap:wrap;"></div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
+
+
+

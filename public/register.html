@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Регистрация — Выживи в универе</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <form class="auth-form" id="regForm">
+      <h1>Регистрация</h1>
+      <label>Логин
+        <input type="text" id="username" required>
+      </label>
+      <label>Пароль
+        <input type="password" id="password" minlength="6" required>
+      </label>
+      <button class="btn" type="submit">Создать аккаунт</button>
+      <p class="muted">Уже есть аккаунт? <a href="/login.html">Войти</a></p>
+      <p class="muted"><a href="/">На главную</a></p>
+      <p class="error" id="error"></p>
+    </form>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      try {
+        const { token, user } = await API.post('/auth/register', { username, password });
+        API.setAuth(token, user);
+        location.href = '/';
+      } catch (err) {
+        document.getElementById('error').textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

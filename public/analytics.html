@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аналитика — Выживи в универе</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">Аналитика</div>
+      <nav class="nav">
+        <a href="/">На сайт</a>
+        <a href="/admin.html">В панель администратора</a>
+        <a href="#" id="logoutBtn">Выйти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Статистика проекта</h1>
+
+    <div class="stat-cards" style="margin-top:24px">
+      <div class="stat">
+        <div class="num" id="totalUsers">—</div>
+        <div class="label">Всего пользователей</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="totalVisits">—</div>
+        <div class="label">Всего посещений</div>
+      </div>
+    </div>
+
+    <h2>Популярные разделы на странице</h2>
+    <div id="byAnchor" style="margin-top:20px; margin-bottom: 40px;"></div>
+
+    <h2>Посещения по дням (последние 14)</h2>
+    <div id="byDay" style="margin-top:20px"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script>
+    const user = API.user();
+    if (!user || user.role !== 'admin') location.href = '/login.html';
+
+    document.getElementById('logoutBtn').onclick = (e) => {
+      e.preventDefault(); API.clearAuth(); location.href = '/';
+    };
+
+    function formatAnchor(anchor) {
+      const dict = {
+        'about': 'О проекте',
+        'tech': 'Технологии',
+        'team': 'Команда',
+        'files': 'Файлы',
+        'stages': 'Этапы'
+      };
+      return dict[anchor] || anchor;
+    }
+
+    async function load() {
+      const data = await API.get('/analytics/summary');
+      document.getElementById('totalUsers').textContent = data.totalUsers;
+      document.getElementById('totalVisits').textContent = data.totalVisits;
+
+      const maxAnchor = Math.max(1, ...data.visitsByAnchor.map(d => d.count));
+      document.getElementById('byAnchor').innerHTML = data.visitsByAnchor.map(d => `
+        <div class="bar-row">
+          <div class="bar-label">${formatAnchor(d.anchor)}</div>
+          <div class="bar" style="width:${(d.count / maxAnchor) * 300}px"></div>
+          <div class="bar-value">${d.count}</div>
+        </div>
+      `).join('') || '<p class="muted">Пока нет данных</p>';
+
+      const maxDay = Math.max(1, ...data.visitsByDay.map(d => d.count));
+      document.getElementById('byDay').innerHTML = data.visitsByDay.map(d => `
+        <div class="bar-row">
+          <div class="bar-label">${d.day}</div>
+          <div class="bar" style="width:${(d.count / maxDay) * 300}px"></div>
+          <div class="bar-value">${d.count}</div>
+        </div>
+      `).join('') || '<p class="muted">Пока нет данных</p>';
+    }
+    load();
+  </script>
+</body>
+</html>
